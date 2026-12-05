@@ -295,3 +295,12 @@ gatewaydnstest = executable('gatewaydnstest', 'test/gatewaydnstest.c',
   dependencies: libslirp_deps,
 )
 test('gatewaydns', gatewaydnstest)
+
+tftptest = executable('tftptest', 'test/tftptest.c',
+  objects: lib.extract_all_objects(recursive: false),
+  c_args: cargs,
+  link_args: vflag,
+  include_directories: ['src'],
+  dependencies: libslirp_deps,
+)
+test('tftp', tftptest)

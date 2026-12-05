@@ -442,10 +442,13 @@ static void tftp_handle_rrq(Slirp *slirp, struct sockaddr_storage *srcsas,
             nb_options++;
         } else if (g_ascii_strcasecmp(key, "blksize") == 0) {
             int blksize = atoi(value);
+            size_t room = tftp_room(spt)
+                          - sizeof(tp->hdr.tp_op)
+                          - sizeof(tp->x.tp_data.tp_block_nr);
 
-            /* Accept blksize up to our maximum size */
+            /* Accept blksize up to what fits in one packet */
             if (blksize > 0) {
-                spt->block_size = blksize;
+                spt->block_size = MIN((size_t)blksize, room);
                 option_name[nb_options] = "blksize";
                 option_value[nb_options] = spt->block_size;
                 nb_options++;
