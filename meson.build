@@ -349,3 +349,12 @@ mtu6test = executable('mtu6test', 'test/mtu6test.c',
   dependencies: libslirp_deps,
 )
 test('mtu6', mtu6test)
+
+tftptest = executable('tftptest', 'test/tftptest.c',
+  objects: lib.extract_all_objects(recursive: false),
+  c_args: cargs,
+  link_args: vflag,
+  include_directories: ['src'],
+  dependencies: libslirp_deps,
+)
+test('tftp', tftptest)
