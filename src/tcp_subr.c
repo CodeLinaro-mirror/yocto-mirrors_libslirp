@@ -967,7 +967,6 @@ int tcp_emu(struct socket *so, struct mbuf *m)
                     p = 0;
                 *(uint8_t *)bptr++ = (p >> 8) & 0xff;
                 *(uint8_t *)bptr = p & 0xff;
-                ra = 0;
                 return 1; /* port redirected, we're done */
                 break;
 
